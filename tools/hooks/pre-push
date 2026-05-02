@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# tools/hooks/pre-push — block pushes that fail the spine audit.
+# Install: cp tools/hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [[ ! -x tools/audit.sh ]]; then
+  echo "tools/audit.sh missing or not executable; skipping spine audit." >&2
+  exit 0
+fi
+
+tools/audit.sh
+tools/audit.sh --articles

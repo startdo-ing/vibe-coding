@@ -1,0 +1,33 @@
+v0.4.0 — cleanup pass
+
+  Scope cut to GitHub Copilot + Claude. Single agent surface, single
+  behavioral-rules location.
+
+  REMOVED:
+    - Cross-tool entry points: AGENTS.md, .cursorrules, .windsurfrules,
+      CLAUDE.md (merged into AGENT.md § Behavioral rules).
+    - Aspirational guides: IMPORT.md, SANDBOX.md, CI.md, PROMPT.md.
+    - Workflows not yet earned by use: 10-release, 11-incident,
+      12-human-onboard, 13-spine-bankruptcy, 14-feature-sunset,
+      0d-promote-prototype, 0e-propose-rule-change, 06c-reconcile-spec.
+    - 22 of 30 skills (kept the 8 that are flow techniques, not
+      programming-domain advice): grill, zoom-out, split-feature,
+      red-team-self, critic, resume, compact, spine-doctor.
+    - Templates tied to deleted workflows: MCP-ALLOWLIST, PERF-LEDGER,
+      SPEND-LEDGER, SPINE-MAP, ID-LEGEND.
+    - tools/agent-eval/.
+
+  KEPT (lean): README, AGENT.md (with embedded rules), STYLE.md,
+  workflows 00–09 + 0a/0b/0c, 8 skills, articles/, tools/audit.sh,
+  tools/hooks/.
+
+  PHILOSOPHY: every file earns its place by being used in the loop.
+  Add things back only when a real recurring pain triggers them.
+
+----------
+
+v0.3.0 (superseded by v0.4.0 cleanup; kept for historical reference)
+
+v0.2.0 (superseded)
+
+v0.1.0 (initial)

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# tools/hooks/commit-msg — reject commits whose message lacks a feature id.
+# Install: cp tools/hooks/commit-msg .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+
+set -euo pipefail
+msg_file="$1"
+first_line="$(head -n1 "$msg_file")"
+
+# Allowed prefixes. Adjust to your conventions; keep `fix(F-NNN):` form for bug-fixes.
+re='^(F-[0-9]+:|feat\(F-[0-9]+\):|fix\(F-[0-9]+\):|chore:|docs:|docs\(article\):|test:|refactor:|revert:|build:|ci:)'
+
+# Allow merge / revert auto-messages.
+if [[ "$first_line" =~ ^(Merge|Revert) ]]; then exit 0; fi
+
+if [[ ! "$first_line" =~ $re ]]; then
+  echo "✗ commit message must start with a feature-id prefix:" >&2
+  echo "  F-NNN: …" >&2
+  echo "  feat(F-NNN): …" >&2
+  echo "  fix(F-NNN): …" >&2
+  echo "  chore: | docs: | docs(article): | test: | refactor: | revert: | build: | ci:" >&2
+  echo >&2
+  echo "got: $first_line" >&2
+  exit 1
+fi
